@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spotify Genre Mapper</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎧</text></svg>" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">🎧</span>
+      <div>
+        <h1>Genre Mapper</h1>
+        <p class="sub">Your Spotify library, by genre &amp; cover</p>
+      </div>
+    </div>
+    <div class="actions" id="actions"><!-- buttons injected by app.js --></div>
+  </header>
+
+  <!-- First-run setup / connect -->
+  <section id="setup" class="panel hidden">
+    <h2>One-time setup</h2>
+    <ol class="steps">
+      <li>Open the <a href="https://developer.spotify.com/dashboard" target="_blank" rel="noopener">Spotify Developer Dashboard</a> and click <b>Create app</b>.</li>
+      <li>Name it anything (e.g. <code>genre-mapper</code>). For <b>Redirect URI</b> paste exactly:
+        <div class="copyrow"><code id="redirectUri">http://127.0.0.1:8888/</code><button class="mini" data-copy="redirectUri">copy</button></div>
+      </li>
+      <li>Under <b>APIs used</b>, tick <b>Web API</b>. Save.</li>
+      <li>Open the app's <b>Settings</b> and copy its <b>Client ID</b>, then paste it here:</li>
+    </ol>
+    <div class="copyrow">
+      <input id="clientIdInput" type="text" placeholder="Paste your Spotify Client ID" autocomplete="off" spellcheck="false" />
+      <button class="primary" id="saveClientId">Save &amp; connect</button>
+    </div>
+    <p class="hint">Your Client ID is stored only in this browser (localStorage). No secret is needed — this uses Spotify's PKCE flow, so nothing sensitive ever leaves your machine.</p>
+  </section>
+
+  <!-- Loading / progress -->
+  <section id="progress" class="panel hidden">
+    <h2 id="progressTitle">Pulling your library…</h2>
+    <div class="bar"><div class="bar-fill" id="progressBar"></div></div>
+    <p class="muted" id="progressDetail"></p>
+  </section>
+
+  <!-- Main dashboard -->
+  <main id="dashboard" class="hidden">
+    <section class="stats" id="stats"></section>
+
+    <section class="genrebars-wrap">
+      <div class="section-head">
+        <h2>Top genres</h2>
+        <span class="muted" id="genreSummary"></span>
+      </div>
+      <div id="genreBars" class="genrebars"></div>
+    </section>
+
+    <section class="controls">
+      <input id="search" class="search" type="search" placeholder="Search track, artist, album…" />
+      <div class="filter-chips" id="activeFilters"></div>
+      <div class="control-right">
+        <label>Sort
+          <select id="sortBy">
+            <option value="added_desc">Recently added</option>
+            <option value="added_asc">First added</option>
+            <option value="date_desc">Newest release</option>
+            <option value="date_asc">Oldest release</option>
+            <option value="artist">Artist A→Z</option>
+            <option value="name">Track A→Z</option>
+            <option value="pop_desc">Most popular</option>
+            <option value="genre">Genre</option>
+          </select>
+        </label>
+        <div class="viewtoggle">
+          <button data-view="grid" class="active">Grid</button>
+          <button data-view="table">Table</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="results"></section>
+    <div id="resultCount" class="muted"></div>
+  </main>
+
+  <footer class="foot">
+    <span id="footStatus"></span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

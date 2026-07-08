@@ -1,0 +1,5 @@
+# personal exports / local data
+spotify-library.json
+spotify-library.csv
+*.log
+node_modules/
