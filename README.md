@@ -1,4 +1,4 @@
-# 🎧 Spotify Genre Mapper
+# Spotify Genre Mapper
 
 A local, private tool that pulls **your** Spotify library — Liked Songs + every
 playlist — and shows it back to you **by genre and album cover**, with sorting,
